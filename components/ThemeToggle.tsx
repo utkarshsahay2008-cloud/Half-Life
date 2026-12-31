@@ -51,8 +51,8 @@ export function ThemeToggle() {
       title={`Switch to ${isDark ? "Light Mode" : "Dark Mode"}`}
       className={`group relative flex h-8 items-center gap-2 rounded-xl border px-2.5 py-1 text-xs font-semibold shadow-2xs transition-all duration-200 active:scale-95 ${
         isDark
-          ? "border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-indigo-500/50 hover:bg-slate-850 hover:text-white hover:shadow-indigo-950/40"
-          : "border-slate-200/90 bg-white/95 text-slate-700 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900"
+          ? "border-slate-700/80 bg-slate-900/90 text-slate-200 hover:border-indigo-500/60 hover:bg-slate-800 hover:text-white hover:shadow-glow-indigo"
+          : "border-slate-200/90 bg-white/95 text-slate-700 hover:border-indigo-300/80 hover:bg-indigo-50/40 hover:text-slate-900"
       }`}
     >
       <div className="relative flex items-center justify-center">
@@ -63,11 +63,15 @@ export function ThemeToggle() {
         )}
       </div>
 
-      <div className="flex items-center gap-1 font-mono text-[11px]">
-        <span className="text-slate-400 hidden sm:inline">{isDark ? "Dark" : "Light"}</span>
+      <div className="flex items-center gap-1.5 font-mono text-[11px]">
+        <span className="text-slate-600 dark:text-slate-300 hidden sm:inline">
+          {isDark ? "Dark" : "Light"}
+        </span>
         <span
-          className={`h-1.5 w-1.5 rounded-full ${
-            isDark ? "bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.8)]" : "bg-indigo-600"
+          className={`h-1.5 w-1.5 rounded-full transition-shadow ${
+            isDark
+              ? "bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.85)]"
+              : "bg-indigo-600 shadow-[0_0_6px_rgba(79,70,229,0.5)]"
           }`}
         />
       </div>

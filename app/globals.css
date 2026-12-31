@@ -228,3 +228,175 @@ body {
   background: #334155;
 }
 
+/* =========================================================================
+   GLOBAL INTERACTION POLISH, ANIMATIONS & CUSTOM RANGE SLIDERS
+   ========================================================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background-color: rgba(99, 102, 241, 0.22);
+  color: inherit;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Precision Modal & Panel Transitions (replaces missing tailwindcss-animate) */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalZoomIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes subtleRise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-modal-backdrop {
+  animation: modalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-modal-surface {
+  animation: modalZoomIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-panel-enter {
+  animation: subtleRise 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Precision Chronometer & Sandbox Range Sliders */
+.chronometer-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+
+.chronometer-slider::-webkit-slider-runnable-track {
+  height: 12px;
+  background: transparent;
+  border-radius: 9999px;
+}
+
+.chronometer-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 22px;
+  width: 22px;
+  margin-top: -5px;
+  border-radius: 9999px;
+  background: linear-gradient(145deg, #ffffff 0%, #eef2ff 100%);
+  border: 3px solid #4f46e5;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.38), 0 0 0 4px rgba(99, 102, 241, 0.14);
+  cursor: grab;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.chronometer-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.1);
+  box-shadow: 0 3px 12px rgba(79, 70, 229, 0.48), 0 0 0 6px rgba(99, 102, 241, 0.18);
+}
+
+.chronometer-slider:active::-webkit-slider-thumb {
+  cursor: grabbing;
+  transform: scale(1.04);
+}
+
+.chronometer-slider::-moz-range-thumb {
+  height: 18px;
+  width: 18px;
+  border-radius: 9999px;
+  background: linear-gradient(145deg, #ffffff 0%, #eef2ff 100%);
+  border: 3px solid #4f46e5;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.38), 0 0 0 4px rgba(99, 102, 241, 0.14);
+  cursor: grab;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dark .chronometer-slider::-webkit-slider-thumb {
+  background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+  border-color: #818cf8;
+  box-shadow: 0 2px 12px rgba(99, 102, 241, 0.55), 0 0 0 4px rgba(129, 140, 248, 0.22);
+}
+
+.dark .chronometer-slider::-moz-range-thumb {
+  background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+  border-color: #818cf8;
+  box-shadow: 0 2px 12px rgba(99, 102, 241, 0.55), 0 0 0 4px rgba(129, 140, 248, 0.22);
+}
+
+/* Focus-visible polish for keyboard navigation */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid rgba(99, 102, 241, 0.65);
+  outline-offset: 2px;
+}
+
+/* Thin Sandbox Range Slider */
+.sandbox-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+}
+
+.sandbox-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2.5px solid #4f46e5;
+  box-shadow: 0 1px 6px rgba(15, 23, 42, 0.2);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.sandbox-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.dark .sandbox-slider::-webkit-slider-thumb {
+  background: #0f172a;
+  border-color: #818cf8;
+}
+
+.sandbox-slider::-moz-range-thumb {
+  height: 14px;
+  width: 14px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2.5px solid #4f46e5;
+  box-shadow: 0 1px 6px rgba(15, 23, 42, 0.2);
+  cursor: pointer;
+}
+
+
