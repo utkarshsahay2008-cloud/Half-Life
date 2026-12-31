@@ -54,17 +54,20 @@ export default function RootLayout({
         {modal}
 
         {/* Footer */}
-        <footer className="relative z-10 border-t border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-[#070A13]/80 py-6 backdrop-blur-md transition-colors">
+        <footer className="relative z-10 border-t border-slate-200/80 dark:border-slate-800/80 bg-white/75 dark:bg-[#070A13]/85 py-6 backdrop-blur-md transition-colors">
           <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 sm:flex-row sm:px-6 lg:px-8 text-xs text-slate-500 dark:text-slate-400">
             <div className="flex items-center gap-2">
+              <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-slate-900 dark:bg-indigo-600 font-mono text-[10px] font-bold text-emerald-400 dark:text-white">
+                t½
+              </span>
               <span className="font-bold text-slate-800 dark:text-slate-200">HALF-LIFE</span>
-              <span>— AI Temporal Decay & Fact Freshness Lab</span>
+              <span className="hidden sm:inline">— AI Temporal Decay & Fact Freshness Lab</span>
             </div>
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-mono text-[11px]">
               <span>Bifrost Multi-Model Gateway</span>
-              <span>•</span>
+              <span className="text-slate-300 dark:text-slate-700">•</span>
               <span>Tavily Search Grounding</span>
-              <span>•</span>
+              <span className="text-slate-300 dark:text-slate-700">•</span>
               <span>Prisma SQLite Engine</span>
             </div>
           </div>

@@ -18,7 +18,7 @@ export default function NotFound() {
       </p>
       <Link
         href="/"
-        className="mt-6 flex items-center gap-2 rounded-xl bg-slate-900 dark:bg-rose-600 px-4 py-2 font-mono text-xs font-bold text-white shadow-sm hover:bg-slate-800 dark:hover:bg-rose-500 transition"
+        className="mt-6 flex items-center gap-2 rounded-xl bg-slate-900 dark:bg-indigo-600 px-4 py-2 font-mono text-xs font-bold text-white shadow-sm hover:bg-slate-800 dark:hover:bg-indigo-500 transition active:scale-95"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         <span>Return to Freshness Lab</span>

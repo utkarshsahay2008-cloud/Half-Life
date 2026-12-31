@@ -31,7 +31,7 @@ export default async function StandaloneClaimPage({
           <div className="mt-6">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 rounded-xl bg-slate-900 dark:bg-rose-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-slate-800 dark:hover:bg-rose-500 transition"
+              className="inline-flex items-center gap-2 rounded-xl bg-slate-900 dark:bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-slate-800 dark:hover:bg-indigo-500 transition active:scale-95"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>Return to Lab Workspace</span>
