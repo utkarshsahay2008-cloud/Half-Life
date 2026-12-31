@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Cpu, Globe, Zap, ArrowRight, ShieldCheck, Database, Layers, CheckCircle2 } from "lucide-react";
+import { Cpu, Globe, Zap, ArrowRight, ShieldCheck, Database, Layers, CheckCircle2, Copy, Check } from "lucide-react";
 
 interface StageInfo {
   id: string;
@@ -93,6 +93,13 @@ const STAGES: StageInfo[] = [
 
 export function PipelineArchitectureFlow() {
   const [selectedStage, setSelectedStage] = useState<StageInfo>(STAGES[1]); // Default to Bifrost Extraction
+  const [copiedPayload, setCopiedPayload] = useState(false);
+
+  const handleCopyPayload = () => {
+    navigator.clipboard.writeText(selectedStage.payloadSample);
+    setCopiedPayload(true);
+    setTimeout(() => setCopiedPayload(false), 1800);
+  };
 
   return (
     <div className="relative overflow-hidden rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-gradient-to-b from-white/95 via-white/85 to-slate-50/70 dark:from-[#0B1120]/90 dark:via-[#0D1527]/80 dark:to-[#070A13]/90 p-5 sm:p-6 shadow-sm shadow-slate-200/50 dark:shadow-black/50 backdrop-blur-xl">
@@ -103,7 +110,7 @@ export function PipelineArchitectureFlow() {
             <Layers className="h-4 w-4" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
                 Bifrost & Tavily Routing Architecture Flow
               </h3>
@@ -122,47 +129,55 @@ export function PipelineArchitectureFlow() {
         </span>
       </div>
 
-      {/* Interactive Horizontal Pipeline Nodes */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 pt-4">
-        {STAGES.map((st) => {
+      {/* Interactive Horizontal Pipeline Nodes with Flow Connectors */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-3 pt-4">
+        {STAGES.map((st, idx) => {
           const isSelected = selectedStage.id === st.id;
           return (
-            <button
-              key={st.id}
-              onClick={() => setSelectedStage(st)}
-              className={`group relative flex flex-col justify-between rounded-2xl border p-3 text-left transition-all active:scale-[0.99] ${
-                isSelected
-                  ? "border-indigo-500 bg-gradient-to-b from-indigo-50/80 to-white dark:from-indigo-950/50 dark:to-slate-900 shadow-xs ring-2 ring-indigo-500/20"
-                  : "border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-50/70 dark:hover:bg-slate-850/80"
-              }`}
-            >
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <span
-                    className="flex h-5 w-5 items-center justify-center rounded-md font-mono text-[10px] font-bold text-white shadow-2xs"
-                    style={{ backgroundColor: st.color }}
-                  >
-                    {st.stageNumber}
-                  </span>
-                  <span
-                    className={`h-2 w-2 rounded-full transition-all ${
-                      isSelected ? "bg-indigo-600 animate-pulse ring-2 ring-indigo-200 dark:ring-indigo-900" : "bg-slate-300 dark:bg-slate-700"
-                    }`}
-                  />
+            <div key={st.id} className="relative flex items-stretch">
+              <button
+                type="button"
+                onClick={() => setSelectedStage(st)}
+                className={`group relative flex w-full flex-col justify-between rounded-2xl border p-3 text-left transition-all duration-200 active:scale-[0.99] ${
+                  isSelected
+                    ? "border-indigo-500 bg-gradient-to-b from-indigo-50/80 to-white dark:from-indigo-950/50 dark:to-slate-900 shadow-xs ring-2 ring-indigo-500/20"
+                    : "border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-50/70 dark:hover:bg-slate-850/80 hover:-translate-y-0.5"
+                }`}
+              >
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <span
+                      className="flex h-5 w-5 items-center justify-center rounded-md font-mono text-[10px] font-bold text-white shadow-2xs"
+                      style={{ backgroundColor: st.color }}
+                    >
+                      {st.stageNumber}
+                    </span>
+                    <span
+                      className={`h-2 w-2 rounded-full transition-all ${
+                        isSelected ? "bg-indigo-600 dark:bg-indigo-400 animate-pulse ring-2 ring-indigo-200 dark:ring-indigo-900" : "bg-slate-300 dark:bg-slate-700"
+                      }`}
+                    />
+                  </div>
+                  <h4 className="font-bold text-xs text-slate-900 dark:text-slate-100 group-hover:text-indigo-950 dark:group-hover:text-indigo-300 transition-colors line-clamp-1">
+                    {st.title}
+                  </h4>
+                  <p className="text-[10px] text-slate-500 dark:text-slate-400 line-clamp-1">
+                    {st.subtitle}
+                  </p>
                 </div>
-                <h4 className="font-bold text-xs text-slate-900 dark:text-slate-100 group-hover:text-indigo-950 dark:group-hover:text-indigo-300 transition-colors line-clamp-1">
-                  {st.title}
-                </h4>
-                <p className="text-[10px] text-slate-500 dark:text-slate-400 line-clamp-1">
-                  {st.subtitle}
-                </p>
-              </div>
 
-              <div className="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[9px] font-mono text-slate-400 dark:text-slate-500">
-                <span className="truncate max-w-[85px]">{st.model.split("/").pop()}</span>
-                <span className="font-bold text-indigo-600 dark:text-indigo-400">{st.latency}</span>
-              </div>
-            </button>
+                <div className="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[9px] font-mono text-slate-400 dark:text-slate-500">
+                  <span className="truncate max-w-[85px]">{st.model.split("/").pop()}</span>
+                  <span className="font-bold text-indigo-600 dark:text-indigo-400 tabular-nums">{st.latency}</span>
+                </div>
+              </button>
+
+              {idx < STAGES.length - 1 && (
+                <div className="pointer-events-none hidden lg:flex absolute -right-[11px] top-1/2 -translate-y-1/2 z-10 h-5 w-5 items-center justify-center rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-400 dark:text-slate-500 shadow-2xs">
+                  <ArrowRight className="h-2.5 w-2.5" />
+                </div>
+              )}
+            </div>
           );
         })}
       </div>
@@ -171,7 +186,7 @@ export function PipelineArchitectureFlow() {
       <div className="mt-4 rounded-2xl border border-indigo-100 dark:border-slate-800 bg-gradient-to-r from-indigo-50/50 via-white to-slate-50/60 dark:from-slate-900/90 dark:via-[#0D1527] dark:to-[#070A13] p-4 shadow-2xs">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
           <div className="lg:col-span-7 space-y-2">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span
                 className="flex h-5 w-5 items-center justify-center rounded-md font-mono text-[10px] font-bold text-white"
                 style={{ backgroundColor: selectedStage.color }}
@@ -186,8 +201,8 @@ export function PipelineArchitectureFlow() {
             <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
               {selectedStage.description}
             </p>
-            <div className="flex items-center gap-4 text-[11px] font-mono text-slate-500 dark:text-slate-400 pt-1">
-              <span>Latency: <strong className="text-slate-800 dark:text-slate-200">{selectedStage.latency}</strong></span>
+            <div className="flex flex-wrap items-center gap-4 text-[11px] font-mono text-slate-500 dark:text-slate-400 pt-1">
+              <span>Latency: <strong className="text-slate-800 dark:text-slate-200 tabular-nums">{selectedStage.latency}</strong></span>
               <span>•</span>
               <span>Resource Footprint: <strong className="text-slate-800 dark:text-slate-200">{selectedStage.tokens}</strong></span>
             </div>
@@ -195,9 +210,20 @@ export function PipelineArchitectureFlow() {
 
           <div className="lg:col-span-5">
             <div className="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-slate-900 dark:bg-slate-950 p-3 shadow-inner">
-              <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1 border-b border-slate-800 pb-1">
+              <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1.5 border-b border-slate-800 pb-1">
                 <span>Stage Output Sample</span>
-                <span className="text-emerald-400">Live Schema</span>
+                <div className="flex items-center gap-2">
+                  <span className="text-emerald-400">Live Schema</span>
+                  <button
+                    type="button"
+                    onClick={handleCopyPayload}
+                    aria-label="Copy stage payload sample"
+                    className="inline-flex items-center gap-1 rounded bg-slate-800 px-1.5 py-0.5 text-[9px] text-slate-300 hover:bg-slate-700 hover:text-white transition"
+                  >
+                    {copiedPayload ? <Check className="h-2.5 w-2.5 text-emerald-400" /> : <Copy className="h-2.5 w-2.5" />}
+                    <span>{copiedPayload ? "Copied" : "Copy"}</span>
+                  </button>
+                </div>
               </div>
               <pre className="font-mono text-[10px] text-slate-200 overflow-x-auto leading-relaxed max-h-28">
                 <code>{selectedStage.payloadSample}</code>

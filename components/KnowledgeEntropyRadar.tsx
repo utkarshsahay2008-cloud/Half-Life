@@ -71,8 +71,8 @@ export function KnowledgeEntropyRadar({
         sublabel: "SDK & Endpoint Staleness",
         score: apiScore,
         color: "#3B82F6",
-        borderColor: "border-blue-200",
-        accentBg: "bg-blue-50 text-blue-700",
+        borderColor: "border-blue-200 dark:border-blue-800/70",
+        accentBg: "bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300",
       },
       {
         key: "pricing",
@@ -80,8 +80,8 @@ export function KnowledgeEntropyRadar({
         sublabel: "Token Card Rot Rate",
         score: pricingScore,
         color: "#F59E0B",
-        borderColor: "border-amber-200",
-        accentBg: "bg-amber-50 text-amber-700",
+        borderColor: "border-amber-200 dark:border-amber-800/70",
+        accentBg: "bg-amber-50 text-amber-700 dark:bg-amber-950/70 dark:text-amber-300",
       },
       {
         key: "governance",
@@ -89,8 +89,8 @@ export function KnowledgeEntropyRadar({
         sublabel: "Executive & Lab Shifts",
         score: leadScore,
         color: "#8B5CF6",
-        borderColor: "border-purple-200",
-        accentBg: "bg-purple-50 text-purple-700",
+        borderColor: "border-purple-200 dark:border-purple-800/70",
+        accentBg: "bg-purple-50 text-purple-700 dark:bg-purple-950/70 dark:text-purple-300",
       },
       {
         key: "regulation",
@@ -98,8 +98,8 @@ export function KnowledgeEntropyRadar({
         sublabel: "AI Safety Law Horizon",
         score: regScore,
         color: "#EC4899",
-        borderColor: "border-pink-200",
-        accentBg: "bg-pink-50 text-pink-700",
+        borderColor: "border-pink-200 dark:border-pink-800/70",
+        accentBg: "bg-pink-50 text-pink-700 dark:bg-pink-950/70 dark:text-pink-300",
       },
       {
         key: "invariance",
@@ -107,8 +107,8 @@ export function KnowledgeEntropyRadar({
         sublabel: "Timeless Law Optimization",
         score: staticScore,
         color: "#10B981",
-        borderColor: "border-emerald-200",
-        accentBg: "bg-emerald-50 text-emerald-700",
+        borderColor: "border-emerald-200 dark:border-emerald-800/70",
+        accentBg: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300",
       },
     ];
 
@@ -233,6 +233,7 @@ export function KnowledgeEntropyRadar({
               {dimensions.map((dim, idx) => {
                 const edgeX = cx + maxR * Math.cos(dim.angle);
                 const edgeY = cy + maxR * Math.sin(dim.angle);
+                const isHovered = hoveredDim?.key === dim.key;
                 return (
                   <line
                     key={idx}
@@ -240,9 +241,13 @@ export function KnowledgeEntropyRadar({
                     y1={cy}
                     x2={edgeX}
                     y2={edgeY}
-                    stroke="#CBD5E1"
-                    strokeWidth="1.2"
-                    className="stroke-slate-300 dark:stroke-slate-700"
+                    stroke={isHovered ? dim.color : undefined}
+                    strokeWidth={isHovered ? "2" : "1.2"}
+                    className={
+                      isHovered
+                        ? "transition-all duration-150"
+                        : "stroke-slate-300 dark:stroke-slate-700 transition-all duration-150"
+                    }
                   />
                 );
               })}
@@ -266,7 +271,7 @@ export function KnowledgeEntropyRadar({
                       <circle
                         cx={dim.x}
                         cy={dim.y}
-                        r="10"
+                        r="11"
                         fill={dim.color}
                         fillOpacity="0.25"
                       />
@@ -276,10 +281,9 @@ export function KnowledgeEntropyRadar({
                       cx={dim.x}
                       cy={dim.y}
                       r={isHovered ? "5.5" : "4"}
-                      fill="#FFFFFF"
                       stroke={dim.color}
                       strokeWidth="2.5"
-                      className="cursor-pointer transition-transform duration-200"
+                      className="fill-white dark:fill-slate-900 cursor-pointer transition-transform duration-200"
                       onMouseEnter={() => setHoveredDim(dim)}
                       onMouseLeave={() => setHoveredDim(null)}
                     />
@@ -305,7 +309,7 @@ export function KnowledgeEntropyRadar({
                     x={lx}
                     y={ly}
                     textAnchor={textAnchor}
-                    className="fill-slate-700 dark:fill-slate-300 font-mono text-[9px] font-bold"
+                    className="fill-slate-700 dark:fill-slate-300 font-mono text-[9px] font-bold tabular-nums"
                   >
                     {dim.label.split(" ")[0]} ({dim.score}%)
                   </text>
@@ -313,7 +317,7 @@ export function KnowledgeEntropyRadar({
               })}
             </svg>
           </div>
-          <span className="mt-2 text-[10px] text-slate-400 dark:text-slate-500 font-medium">
+          <span className="mt-2 text-[10px] text-slate-400 dark:text-slate-500 font-medium tabular-nums">
             Polygon updates live as Chronometer travels through {simulatedDate}
           </span>
         </div>
@@ -359,7 +363,7 @@ export function KnowledgeEntropyRadar({
                     />
                   </div>
                   <span
-                    className={`rounded-lg px-2 py-0.5 text-xs font-black ${dim.accentBg}`}
+                    className={`rounded-lg px-2 py-0.5 text-xs font-black tabular-nums ${dim.accentBg}`}
                   >
                     {dim.score}%
                   </span>

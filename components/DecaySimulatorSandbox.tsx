@@ -65,6 +65,16 @@ export function DecaySimulatorSandbox() {
     setElapsedDays(el);
   };
 
+  const activeColor =
+    currentFreshness >= 80
+      ? { stroke: "#10B981", label: "emerald" }
+      : currentFreshness >= 45
+      ? { stroke: "#F59E0B", label: "amber" }
+      : { stroke: "#F43F5E", label: "rose" };
+
+  const isPreset = (hl: number, init: number, el: number) =>
+    halfLifeDays === hl && initialConfidence === init && elapsedDays === el;
+
   return (
     <div className="relative overflow-hidden rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-gradient-to-b from-white/95 via-white/85 to-slate-50/70 dark:from-[#0B1120]/90 dark:via-[#0D1527]/80 dark:to-[#070A13]/90 p-5 sm:p-6 shadow-sm shadow-slate-200/50 dark:shadow-black/50 backdrop-blur-xl">
       {/* Header */}
@@ -74,7 +84,7 @@ export function DecaySimulatorSandbox() {
             <Calculator className="h-4 w-4" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
                 Interactive Decay Parameter Sandbox
               </h3>
@@ -92,7 +102,7 @@ export function DecaySimulatorSandbox() {
         <div className="flex items-center gap-2 font-mono text-xs">
           <span className="text-slate-400 dark:text-slate-500 font-medium">Result Freshness:</span>
           <span
-            className={`rounded-xl px-3 py-1 font-black shadow-xs border ${
+            className={`rounded-xl px-3 py-1 font-black shadow-xs border tabular-nums transition-colors ${
               currentFreshness >= 80
                 ? "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60"
                 : currentFreshness >= 45
@@ -108,41 +118,37 @@ export function DecaySimulatorSandbox() {
       {/* Preset Buttons */}
       <div className="flex flex-wrap items-center gap-2 pt-3">
         <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">Real-World Benchmarks:</span>
-        <button
-          onClick={() => setPreset(90, 100, 140)}
-          className="rounded-xl border border-blue-200 dark:border-blue-800/60 bg-blue-50/80 dark:bg-blue-950/60 px-2.5 py-1 font-mono text-[10px] font-bold text-blue-800 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900 transition shadow-2xs"
-        >
-          API v1 Sunset (t½ = 90d)
-        </button>
-        <button
-          onClick={() => setPreset(60, 100, 95)}
-          className="rounded-xl border border-amber-200 dark:border-amber-800/60 bg-amber-50/80 dark:bg-amber-950/60 px-2.5 py-1 font-mono text-[10px] font-bold text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900 transition shadow-2xs"
-        >
-          Token Rate Cards (t½ = 60d)
-        </button>
-        <button
-          onClick={() => setPreset(180, 100, 210)}
-          className="rounded-xl border border-purple-200 dark:border-purple-800/60 bg-purple-50/80 dark:bg-purple-950/60 px-2.5 py-1 font-mono text-[10px] font-bold text-purple-800 dark:text-purple-300 hover:bg-purple-100 dark:hover:bg-purple-900 transition shadow-2xs"
-        >
-          Leadership Shift (t½ = 180d)
-        </button>
-        <button
-          onClick={() => setPreset(9999, 100, 300)}
-          className="rounded-xl border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/80 dark:bg-emerald-950/60 px-2.5 py-1 font-mono text-[10px] font-bold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900 transition shadow-2xs"
-        >
-          Static Law (t½ = ∞)
-        </button>
+        {[
+          { hl: 90, init: 100, el: 140, label: "API v1 Sunset (t½ = 90d)", cls: "border-blue-200 dark:border-blue-800/60 bg-blue-50/80 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900" },
+          { hl: 60, init: 100, el: 95, label: "Token Rate Cards (t½ = 60d)", cls: "border-amber-200 dark:border-amber-800/60 bg-amber-50/80 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900" },
+          { hl: 180, init: 100, el: 210, label: "Leadership Shift (t½ = 180d)", cls: "border-purple-200 dark:border-purple-800/60 bg-purple-50/80 dark:bg-purple-950/60 text-purple-800 dark:text-purple-300 hover:bg-purple-100 dark:hover:bg-purple-900" },
+          { hl: 9999, init: 100, el: 300, label: "Static Law (t½ = ∞)", cls: "border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/80 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900" },
+        ].map((p) => {
+          const active = isPreset(p.hl, p.init, p.el);
+          return (
+            <button
+              key={p.label}
+              type="button"
+              onClick={() => setPreset(p.hl, p.init, p.el)}
+              className={`rounded-xl border px-2.5 py-1 font-mono text-[10px] font-bold transition shadow-2xs ${p.cls} ${
+                active ? "ring-2 ring-indigo-500/40 scale-[1.02]" : ""
+              }`}
+            >
+              {p.label}
+            </button>
+          );
+        })}
       </div>
 
       {/* Main Grid: Controls + Interactive Curve + Metrics */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-4">
         {/* Sliders Controls */}
-        <div className="lg:col-span-5 flex flex-col gap-3.5 bg-white/70 dark:bg-slate-900/80 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-2xs">
+        <div className="lg:col-span-5 flex flex-col gap-4 bg-white/70 dark:bg-slate-900/80 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-2xs">
           {/* Slider 1: Half-Life Days */}
           <div>
-            <div className="flex items-center justify-between text-xs mb-1">
+            <div className="flex items-center justify-between text-xs mb-1.5">
               <span className="font-bold text-slate-700 dark:text-slate-300">Half-Life (t½):</span>
-              <span className="font-mono font-bold text-indigo-700 dark:text-indigo-400">
+              <span className="font-mono font-bold text-indigo-700 dark:text-indigo-400 tabular-nums">
                 {halfLifeDays >= 9999 ? "∞ (Static)" : `${halfLifeDays} days`}
               </span>
             </div>
@@ -153,9 +159,9 @@ export function DecaySimulatorSandbox() {
               step="5"
               value={halfLifeDays >= 9999 ? 365 : halfLifeDays}
               onChange={(e) => setHalfLifeDays(Number(e.target.value))}
-              className="w-full accent-indigo-600 h-2 bg-slate-100 dark:bg-slate-800 rounded-lg cursor-pointer"
+              className="sandbox-slider w-full bg-slate-200/90 dark:bg-slate-800 cursor-pointer"
             />
-            <div className="flex justify-between text-[9px] font-mono text-slate-400 dark:text-slate-500 mt-0.5">
+            <div className="flex justify-between text-[9px] font-mono text-slate-400 dark:text-slate-500 mt-1">
               <span>15d (Hyper Decay)</span>
               <span>180d</span>
               <span>365d (Gradual)</span>
@@ -164,9 +170,9 @@ export function DecaySimulatorSandbox() {
 
           {/* Slider 2: Elapsed Days */}
           <div>
-            <div className="flex items-center justify-between text-xs mb-1">
+            <div className="flex items-center justify-between text-xs mb-1.5">
               <span className="font-bold text-slate-700 dark:text-slate-300">Time Elapsed (t):</span>
-              <span className="font-mono font-bold text-amber-700 dark:text-amber-400">{elapsedDays} days</span>
+              <span className="font-mono font-bold text-amber-700 dark:text-amber-400 tabular-nums">{elapsedDays} days</span>
             </div>
             <input
               type="range"
@@ -175,9 +181,9 @@ export function DecaySimulatorSandbox() {
               step="5"
               value={elapsedDays}
               onChange={(e) => setElapsedDays(Number(e.target.value))}
-              className="w-full accent-amber-600 h-2 bg-slate-100 dark:bg-slate-800 rounded-lg cursor-pointer"
+              className="sandbox-slider w-full bg-slate-200/90 dark:bg-slate-800 cursor-pointer"
             />
-            <div className="flex justify-between text-[9px] font-mono text-slate-400 dark:text-slate-500 mt-0.5">
+            <div className="flex justify-between text-[9px] font-mono text-slate-400 dark:text-slate-500 mt-1">
               <span>Day 0 (Initial)</span>
               <span>180d</span>
               <span>365d (1 Year)</span>
@@ -186,9 +192,9 @@ export function DecaySimulatorSandbox() {
 
           {/* Slider 3: Initial Confidence N0 */}
           <div>
-            <div className="flex items-center justify-between text-xs mb-1">
+            <div className="flex items-center justify-between text-xs mb-1.5">
               <span className="font-bold text-slate-700 dark:text-slate-300">Initial Confidence (N₀):</span>
-              <span className="font-mono font-bold text-slate-800 dark:text-slate-200">{initialConfidence}%</span>
+              <span className="font-mono font-bold text-slate-800 dark:text-slate-200 tabular-nums">{initialConfidence}%</span>
             </div>
             <input
               type="range"
@@ -197,7 +203,7 @@ export function DecaySimulatorSandbox() {
               step="5"
               value={initialConfidence}
               onChange={(e) => setInitialConfidence(Number(e.target.value))}
-              className="w-full accent-slate-800 dark:accent-indigo-500 h-2 bg-slate-100 dark:bg-slate-800 rounded-lg cursor-pointer"
+              className="sandbox-slider w-full bg-slate-200/90 dark:bg-slate-800 cursor-pointer"
             />
           </div>
         </div>
@@ -208,8 +214,8 @@ export function DecaySimulatorSandbox() {
             <svg viewBox={`0 0 ${SVG_W} ${SVG_H}`} className="w-full h-auto select-none overflow-visible">
               <defs>
                 <linearGradient id="sandboxGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#F59E0B" stopOpacity="0.3" />
-                  <stop offset="100%" stopColor="#F59E0B" stopOpacity="0.02" />
+                  <stop offset="0%" stopColor={activeColor.stroke} stopOpacity="0.32" />
+                  <stop offset="100%" stopColor={activeColor.stroke} stopOpacity="0.02" />
                 </linearGradient>
               </defs>
 
@@ -218,29 +224,55 @@ export function DecaySimulatorSandbox() {
                 const y = PAD.top + H - (sc / 100) * H;
                 return (
                   <g key={sc}>
-                    <line x1={PAD.left} y1={y} x2={PAD.left + W} y2={y} stroke="#F1F5F9" strokeWidth="1" className="stroke-slate-100 dark:stroke-slate-850" />
-                    <text x={PAD.left - 6} y={y + 3} textAnchor="end" className="fill-slate-400 dark:fill-slate-500 font-mono text-[8px]">
+                    <line x1={PAD.left} y1={y} x2={PAD.left + W} y2={y} strokeWidth="1" className="stroke-slate-100 dark:stroke-slate-850" />
+                    <text x={PAD.left - 6} y={y + 3} textAnchor="end" className="fill-slate-400 dark:fill-slate-500 font-mono text-[8px] tabular-nums">
                       {sc}%
                     </text>
                   </g>
                 );
               })}
 
-              {/* Critical threshold */}
+              {/* 80% Fresh Threshold */}
+              <line
+                x1={PAD.left}
+                y1={PAD.top + H - 0.8 * H}
+                x2={PAD.left + W}
+                y2={PAD.top + H - 0.8 * H}
+                strokeWidth="1"
+                strokeDasharray="3 3"
+                className="stroke-emerald-400/60 dark:stroke-emerald-700"
+              />
+              <text
+                x={PAD.left + W - 2}
+                y={PAD.top + H - 0.8 * H - 3}
+                textAnchor="end"
+                className="fill-emerald-600/80 dark:fill-emerald-400/80 font-mono text-[7px] font-bold"
+              >
+                80% FRESH
+              </text>
+
+              {/* 45% Critical threshold */}
               <line
                 x1={PAD.left}
                 y1={PAD.top + H - 0.45 * H}
                 x2={PAD.left + W}
                 y2={PAD.top + H - 0.45 * H}
-                stroke="#FDA4AF"
                 strokeWidth="1"
                 strokeDasharray="3 3"
                 className="stroke-rose-300 dark:stroke-rose-800"
               />
+              <text
+                x={PAD.left + W - 2}
+                y={PAD.top + H - 0.45 * H - 3}
+                textAnchor="end"
+                className="fill-rose-500/80 dark:fill-rose-400/80 font-mono text-[7px] font-bold"
+              >
+                45% STALE
+              </text>
 
               {/* Curve area & path */}
-              <path d={areaD} fill="url(#sandboxGrad)" />
-              <path d={pathD} fill="none" stroke="#F59E0B" strokeWidth="3" strokeLinecap="round" />
+              <path d={areaD} fill="url(#sandboxGrad)" className="transition-all duration-150" />
+              <path d={pathD} fill="none" stroke={activeColor.stroke} strokeWidth="3" strokeLinecap="round" className="transition-colors duration-150" />
 
               {/* Needle for elapsed time */}
               <line
@@ -252,11 +284,12 @@ export function DecaySimulatorSandbox() {
                 strokeWidth="2"
                 strokeDasharray="3 2"
               />
-              <circle cx={currentX} cy={currentY} r="5" fill="#4F46E5" stroke="#FFFFFF" strokeWidth="2" />
+              <circle cx={currentX} cy={currentY} r="8" fill={activeColor.stroke} fillOpacity="0.22" />
+              <circle cx={currentX} cy={currentY} r="5" fill={activeColor.stroke} className="stroke-white dark:stroke-slate-900" strokeWidth="2" />
               <text
-                x={Math.min(currentX + 8, SVG_W - 70)}
-                y={Math.max(currentY - 8, PAD.top + 10)}
-                className="fill-indigo-900 dark:fill-indigo-300 font-mono text-[10px] font-bold"
+                x={Math.min(currentX + 10, SVG_W - 76)}
+                y={Math.max(currentY - 10, PAD.top + 10)}
+                className="fill-slate-800 dark:fill-indigo-200 font-mono text-[10px] font-bold tabular-nums"
               >
                 {currentFreshness}% @ {elapsedDays}d
               </text>
@@ -267,7 +300,7 @@ export function DecaySimulatorSandbox() {
           <div className="grid grid-cols-3 gap-2 text-center text-xs">
             <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 p-2 shadow-2xs">
               <span className="block text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase">Decay Constant (λ)</span>
-              <span className="font-mono font-bold text-slate-800 dark:text-slate-200">{decayConstant} / day</span>
+              <span className="font-mono font-bold text-slate-800 dark:text-slate-200 tabular-nums">{decayConstant} / day</span>
             </div>
             <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 p-2 shadow-2xs">
               <span className="block text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase">Status Class</span>
@@ -277,7 +310,7 @@ export function DecaySimulatorSandbox() {
             </div>
             <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 p-2 shadow-2xs">
               <span className="block text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase">Grounding Cadence</span>
-              <span className="font-mono font-bold text-teal-700 dark:text-teal-400">{recommendedInterval}</span>
+              <span className="font-mono font-bold text-teal-700 dark:text-teal-400 tabular-nums">{recommendedInterval}</span>
             </div>
           </div>
         </div>

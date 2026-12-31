@@ -25,8 +25,8 @@ const CATEGORY_COLORS: Record<string, { stroke: string; fill: string; bg: string
     stroke: "#3B82F6", // blue-500
     fill: "rgba(59, 130, 246, 0.12)",
     bg: "bg-blue-500",
-    text: "text-blue-700",
-    badge: "border-blue-200 bg-blue-50/80 text-blue-800",
+    text: "text-blue-700 dark:text-blue-300",
+    badge: "border-blue-200 bg-blue-50/80 text-blue-800 dark:border-blue-800/60 dark:bg-blue-950/60 dark:text-blue-300",
     name: "API & SDK Endpoints",
     velocity: "Fast Decay (~90d)",
   },
@@ -34,8 +34,8 @@ const CATEGORY_COLORS: Record<string, { stroke: string; fill: string; bg: string
     stroke: "#F59E0B", // amber-500
     fill: "rgba(245, 158, 11, 0.12)",
     bg: "bg-amber-500",
-    text: "text-amber-700",
-    badge: "border-amber-200 bg-amber-50/80 text-amber-800",
+    text: "text-amber-700 dark:text-amber-300",
+    badge: "border-amber-200 bg-amber-50/80 text-amber-800 dark:border-amber-800/60 dark:bg-amber-950/60 dark:text-amber-300",
     name: "Pricing Rate Cards",
     velocity: "Hyper Decay (~60d)",
   },
@@ -43,8 +43,8 @@ const CATEGORY_COLORS: Record<string, { stroke: string; fill: string; bg: string
     stroke: "#8B5CF6", // purple-500
     fill: "rgba(139, 92, 246, 0.12)",
     bg: "bg-purple-500",
-    text: "text-purple-700",
-    badge: "border-purple-200 bg-purple-50/80 text-purple-800",
+    text: "text-purple-700 dark:text-purple-300",
+    badge: "border-purple-200 bg-purple-50/80 text-purple-800 dark:border-purple-800/60 dark:bg-purple-950/60 dark:text-purple-300",
     name: "Leadership & Org",
     velocity: "Medium Decay (~180d)",
   },
@@ -52,8 +52,8 @@ const CATEGORY_COLORS: Record<string, { stroke: string; fill: string; bg: string
     stroke: "#EC4899", // pink-500
     fill: "rgba(236, 72, 153, 0.12)",
     bg: "bg-pink-500",
-    text: "text-pink-700",
-    badge: "border-pink-200 bg-pink-50/80 text-pink-800",
+    text: "text-pink-700 dark:text-pink-300",
+    badge: "border-pink-200 bg-pink-50/80 text-pink-800 dark:border-pink-800/60 dark:bg-pink-950/60 dark:text-pink-300",
     name: "AI Safety & Law",
     velocity: "Gradual Decay (~240d)",
   },
@@ -61,8 +61,8 @@ const CATEGORY_COLORS: Record<string, { stroke: string; fill: string; bg: string
     stroke: "#10B981", // emerald-500
     fill: "rgba(16, 185, 129, 0.12)",
     bg: "bg-emerald-500",
-    text: "text-emerald-700",
-    badge: "border-emerald-200 bg-emerald-50/80 text-emerald-800",
+    text: "text-emerald-700 dark:text-emerald-300",
+    badge: "border-emerald-200 bg-emerald-50/80 text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/60 dark:text-emerald-300",
     name: "Timeless Invariants",
     velocity: "Static (Zero Decay)",
   },
@@ -72,8 +72,8 @@ const DEFAULT_CATEGORY_STYLE = {
   stroke: "#64748B",
   fill: "rgba(100, 116, 139, 0.1)",
   bg: "bg-slate-500",
-  text: "text-slate-700",
-  badge: "border-slate-200 bg-slate-50 text-slate-700",
+  text: "text-slate-700 dark:text-slate-300",
+  badge: "border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300",
   name: "General Claim",
   velocity: "Standard",
 };
@@ -262,6 +262,29 @@ export function DecayCurveChart({ claims, simulatedDate }: DecayCurveChartProps)
             ))}
           </defs>
 
+          {/* Subtle Fresh / Decaying / Stale Zone Bands */}
+          <rect
+            x={PADDING.left}
+            y={PADDING.top}
+            width={CHART_WIDTH}
+            height={0.2 * CHART_HEIGHT}
+            className="fill-emerald-500/[0.04] dark:fill-emerald-400/[0.05]"
+          />
+          <rect
+            x={PADDING.left}
+            y={PADDING.top + 0.2 * CHART_HEIGHT}
+            width={CHART_WIDTH}
+            height={0.35 * CHART_HEIGHT}
+            className="fill-amber-500/[0.03] dark:fill-amber-400/[0.04]"
+          />
+          <rect
+            x={PADDING.left}
+            y={PADDING.top + 0.55 * CHART_HEIGHT}
+            width={CHART_WIDTH}
+            height={0.45 * CHART_HEIGHT}
+            className="fill-rose-500/[0.04] dark:fill-rose-400/[0.05]"
+          />
+
           {/* Grid lines & score ticks (Y-axis: 0%, 25%, 50%, 75%, 100%) */}
           {[0, 25, 50, 75, 100].map((score) => {
             const y = PADDING.top + CHART_HEIGHT - (score / 100) * CHART_HEIGHT;
@@ -281,7 +304,7 @@ export function DecayCurveChart({ claims, simulatedDate }: DecayCurveChartProps)
                   x={PADDING.left - 8}
                   y={y + 3}
                   textAnchor="end"
-                  className="fill-slate-400 dark:fill-slate-500 font-mono text-[9px] font-medium"
+                  className="fill-slate-400 dark:fill-slate-500 font-mono text-[9px] font-medium tabular-nums"
                 >
                   {score}%
                 </text>
@@ -304,7 +327,7 @@ export function DecayCurveChart({ claims, simulatedDate }: DecayCurveChartProps)
             x={PADDING.left + CHART_WIDTH - 6}
             y={PADDING.top + CHART_HEIGHT - 0.45 * CHART_HEIGHT - 4}
             textAnchor="end"
-            className="fill-rose-500 font-mono text-[9px] font-bold"
+            className="fill-rose-500 dark:fill-rose-400 font-mono text-[9px] font-bold"
           >
             Critical Stale Boundary (45%)
           </text>
@@ -373,10 +396,9 @@ export function DecayCurveChart({ claims, simulatedDate }: DecayCurveChartProps)
                       cx={pt.x}
                       cy={pt.y}
                       r="4"
-                      fill="#FFFFFF"
                       stroke={style.stroke}
                       strokeWidth="2.5"
-                      className="cursor-pointer transition-transform hover:scale-150"
+                      className="fill-white dark:fill-slate-900 cursor-pointer transition-transform hover:scale-150"
                       onMouseEnter={() =>
                         setHoveredPoint({
                           category,
@@ -403,7 +425,7 @@ export function DecayCurveChart({ claims, simulatedDate }: DecayCurveChartProps)
               y2={PADDING.top + CHART_HEIGHT}
               stroke="#6366F1"
               strokeWidth="6"
-              strokeOpacity="0.15"
+              strokeOpacity="0.16"
             />
             {/* Sharp needle line */}
             <line
@@ -415,6 +437,33 @@ export function DecayCurveChart({ claims, simulatedDate }: DecayCurveChartProps)
               strokeWidth="2.5"
               strokeDasharray="4 2"
             />
+            {/* Live Intersection Dots on Needle */}
+            {computedCurves.map(({ category, halfLifeDays, minExpiry, style }) => {
+              const isFaded = activeCategoryFilter !== "ALL" && activeCategoryFilter !== category;
+              if (isFaded) return null;
+              const isStatic = halfLifeDays <= 0 || minExpiry === "NEVER";
+              const expiryEpoch = minExpiry === "NEVER" ? END_EPOCH : new Date(minExpiry).getTime();
+              let liveScore = 100;
+              if (!isStatic && simEpoch > expiryEpoch) {
+                const daysPast = (simEpoch - expiryEpoch) / (1000 * 60 * 60 * 24);
+                liveScore = Math.max(5, Math.round(100 * Math.pow(0.5, daysPast / halfLifeDays)));
+              }
+              const ny = PADDING.top + CHART_HEIGHT - (liveScore / 100) * CHART_HEIGHT;
+              return (
+                <g key={`needle-${category}`}>
+                  <circle cx={simMarkerX} cy={ny} r="7" fill={style.stroke} fillOpacity="0.22" />
+                  <circle
+                    cx={simMarkerX}
+                    cy={ny}
+                    r="3.8"
+                    fill={style.stroke}
+                    className="stroke-white dark:stroke-slate-900"
+                    strokeWidth="1.5"
+                  />
+                </g>
+              );
+            })}
+
             {/* Top pointer marker */}
             <circle cx={simMarkerX} cy={PADDING.top - 6} r="4.5" fill="#4F46E5" />
             <circle cx={simMarkerX} cy={PADDING.top - 6} r="2" fill="#FFFFFF" />
@@ -423,14 +472,16 @@ export function DecayCurveChart({ claims, simulatedDate }: DecayCurveChartProps)
             <circle cx={simMarkerX} cy={PADDING.top + CHART_HEIGHT + 6} r="4.5" fill="#4F46E5" />
           </g>
 
-          {/* Hover Tooltip Popup within SVG */}
+          {/* Hover Tooltip Popup within SVG (clamped inside viewBox) */}
           {hoveredPoint && (
-            <g transform={`translate(${Math.min(hoveredPoint.x + 10, SVG_WIDTH - 150)}, ${Math.max(hoveredPoint.y - 48, 8)})`}>
+            <g transform={`translate(${Math.max(8, Math.min(hoveredPoint.x + 12, SVG_WIDTH - 156))}, ${Math.max(hoveredPoint.y - 50, 6)})`}>
               <rect
-                width="140"
+                width="148"
                 height="44"
-                rx="8"
+                rx="10"
                 fill="#0F172A"
+                stroke="#334155"
+                strokeWidth="1"
                 className="shadow-xl"
               />
               <text x="10" y="18" fill="#F8FAFC" className="font-mono text-[10px] font-bold">
