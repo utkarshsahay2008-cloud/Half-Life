@@ -104,6 +104,8 @@ Copy `.env.example` to `.env`:
 cp .env.example .env
 ```
 Default configuration:
+The default configuration enables demo fallback mode. Add your Bifrost and 
+Tavily API keys to `.env` to use live integrations.
 ```env
 DATABASE_URL="file:./dev.db"
 BIFROST_BASE_URL="http://localhost:8080/openai"
